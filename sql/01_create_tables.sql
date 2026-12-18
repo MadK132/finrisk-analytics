@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS public.transactions (
+    transaction_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    step smallint NOT NULL CHECK (step > 0),
+    type text NOT NULL CHECK (type IN ('PAYMENT','DEBIT','TRANSFER','CASH_IN','CASH_OUT')),
+    amount numeric(18,2) NOT NULL CHECK (amount >= 0),
+    sender_id text NOT NULL,
+    sender_balance_before numeric(18,2) NOT NULL CHECK (sender_balance_before >= 0),
+    sender_balance_after numeric(18,2) NOT NULL CHECK (sender_balance_after >= 0),
+    recipient_id text NOT NULL,
+    recipient_balance_before numeric(18,2) NOT NULL CHECK (recipient_balance_before >= 0),
+    recipient_balance_after numeric(18,2) NOT NULL CHECK (recipient_balance_after >= 0),
+    is_fraud smallint NOT NULL CHECK (is_fraud IN (0,1)),
+    is_flagged_fraud smallint NOT NULL CHECK (is_flagged_fraud IN (0,1)),
+    day smallint NOT NULL CHECK (day = (step - 1) / 24 + 1),
+    hour smallint NOT NULL CHECK (hour = (step - 1) % 24),
+    amount_category text NOT NULL,
+    balance_change numeric(19,2) NOT NULL CHECK (balance_change = sender_balance_after - sender_balance_before),
+    amount_to_balance_ratio double precision,
+    CHECK ((sender_balance_before = 0) = (amount_to_balance_ratio IS NULL))
+);

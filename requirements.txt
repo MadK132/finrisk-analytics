@@ -3,3 +3,4 @@ numpy==2.5.5
 pyarrow==26.0.1
 ipykernel==7.4.0
 nbconvert==7.18.0
+python-dotenv==1.2.4

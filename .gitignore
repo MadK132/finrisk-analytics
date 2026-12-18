@@ -3,3 +3,7 @@
 __pycache__/
 data/*.csv
 data/processed/*.parquet
+.postgres/
+.env
+.env.*
+!.env.example
